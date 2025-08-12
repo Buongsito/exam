@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listado de Tareas</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <h2>Listado de Tareas</h2>
+    <table class="table table-striped" id="tasksTable">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Fecha de Inicio</th>
+        </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+    <a href="/examen/static/Formulario.html" class="btn btn-success">Registrar nueva tarea</a>
+</div>
+
+<script>
+    function loadTasks() {
+        fetch('http://localhost:8080/task')
+            .then(response => response.json())
+            .then(data => {
+                const tableBody = document.querySelector('#tasksTable tbody');
+                tableBody.innerHTML = ''; // Limpiar contenido previo
+
+                data.forEach(task => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                            <td>${task.task_id}</td>
+                            <td>${task.name}</td>
+                            <td>${task.description}</td>
+                            <td>${task.init_date}</td>
+                        `;
+                    tableBody.appendChild(row);
+                    console.log(task);
+                });
+            })
+            .catch(error => console.error('Error al cargar las tareas:', error));
+    }
+    window.onload = loadTasks;
+</script>
+</body>
+</html>
